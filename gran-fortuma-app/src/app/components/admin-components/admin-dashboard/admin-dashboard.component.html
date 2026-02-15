@@ -1,0 +1,98 @@
+<!-- src/app/components/admin-dashboard/admin-dashboard.component.html -->
+<div class="dashboard-container">
+  <!-- Header -->
+  <header class="dashboard-header">
+    <div class="header-content">
+      <div class="welcome-section">
+        <h1>🏰 Panel de Control - Gran Fortuna</h1>
+        <p>Bienvenido, <strong>{{ user?.nombre }}</strong></p>
+      </div>
+      <div class="header-actions">
+        <span class="user-info">{{ user?.email }}</span>
+        <button class="logout-btn" (click)="logout()">🚪 Cerrar Sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Estadísticas -->
+  <section class="stats-section">
+    <h2>📈 Resumen General</h2>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon" style="background: #28a745;">🍽️</div>
+        <div class="stat-info">
+          <h3>{{ stats.totalMenus }}</h3>
+          <p>Menús Activos</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon" style="background: #007bff;">📁</div>
+        <div class="stat-info">
+          <h3>{{ stats.totalCategorias }}</h3>
+          <p>Categorías</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon" style="background: #6f42c1;">👥</div>
+        <div class="stat-info">
+          <h3>{{ stats.totalUsuarios }}</h3>
+          <p>Usuarios</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon" style="background: #fd7e14;">💰</div>
+        <div class="stat-info">
+          <h3>{{ formatCurrency(stats.ventasHoy) }}</h3>
+          <p>Ventas Hoy</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Módulos -->
+  <section class="modules-section">
+    <h2>⚙️ Módulos de Administración</h2>
+    <div class="modules-grid">
+      <div
+        *ngFor="let module of modules"
+        class="module-card"
+        (click)="navegarAModulo(module.route)"
+        [style.borderLeftColor]="module.color">
+        <div class="module-icon" [style.background]="module.color">
+          {{ module.icon }}
+        </div>
+        <div class="module-content">
+          <h3>{{ module.title }}</h3>
+          <p>{{ module.description }}</p>
+        </div>
+        <div class="module-arrow">→</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Actions -->
+  <section class="quick-actions">
+    <h2>🚀 Acciones Rápidas</h2>
+    <div class="actions-grid">
+      <button class="action-btn" (click)="navegarAModulo('/admin/menus/nuevo')">
+        <span>➕</span>
+        <span>Nuevo Menú</span>
+      </button>
+      <button class="action-btn" (click)="navegarAModulo('/admin/categorias/nuevo')">
+        <span>📁</span>
+        <span>Nueva Categoría</span>
+      </button>
+      <button class="action-btn" (click)="navegarAModulo('/admin/usuarios/nuevo')">
+        <span>👤</span>
+        <span>Nuevo Usuario</span>
+      </button>
+      <button class="action-btn" (click)="navegarAModulo('/admin/reportes')">
+        <span>📊</span>
+        <span>Generar Reporte</span>
+      </button>
+    </div>
+  </section>
+</div>

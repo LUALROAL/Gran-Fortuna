@@ -1,0 +1,48 @@
+ <div class="kids-zone-container" [class.party-mode]="showAnimation">
+      <div class="kids-header">
+        <button class="back-button" (click)="goBack()">🏠 Volver a Casa</button>
+        <h1>🎪 ¡Zona Infantil Gran Fortuna! 🎪</h1>
+        <p>¡Donde la comida es una aventura!</p>
+      </div>
+
+      <div class="floating-elements">
+        <div class="floating-item" *ngFor="let item of [1,2,3,4,5]">🎈</div>
+        <div class="floating-item" *ngFor="let item of [1,2,3]">🎨</div>
+        <div class="floating-item" *ngFor="let item of [1,2]">🦄</div>
+      </div>
+
+      <div class="menus-grid">
+        <div
+          *ngFor="let menu of menus"
+          class="menu-card"
+          (click)="selectMenu(menu)"
+          (mouseenter)="playSound()"
+          [class.selected]="selectedMenu?.id === menu.id">
+
+          <div class="menu-image">{{ menu.image }}</div>
+          <h3>{{ menu.name }}</h3>
+          <p class="menu-description">{{ menu.description }}</p>
+          <div class="menu-price">💲 {{ menu.price }}</div>
+          <div class="menu-category">{{ menu.category }}</div>
+        </div>
+      </div>
+
+      <div *ngIf="selectedMenu" class="selected-menu-details">
+        <div class="details-card">
+          <h2>🎉 ¡Elegiste: {{ selectedMenu.name }}! 🎉</h2>
+          <p class="fun-fact">💡 Dato Divertido: {{ selectedMenu.funFact }}</p>
+          <button class="order-btn" (click)="playSound()">
+            🚀 ¡Pedir este Plato Mágico!
+          </button>
+        </div>
+      </div>
+
+      <div class="interactive-zone">
+        <h3>🎮 Zona Interactiva</h3>
+        <div class="interactive-buttons">
+          <button class="fun-btn" (click)="playSound()">🎵 Sonido Divertido</button>
+          <button class="fun-btn" (click)="showAnimation = true">✨ Efectos Especiales</button>
+          <button class="fun-btn" (click)="startRandomAnimations()">🎪 Modo Fiesta</button>
+        </div>
+      </div>
+    </div>

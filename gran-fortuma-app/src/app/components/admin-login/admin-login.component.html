@@ -1,0 +1,66 @@
+<!-- src/app/components/admin-login/admin-login.component.html -->
+<div class="admin-login-container">
+  <div class="login-card">
+    <button class="back-button" (click)="goBack()">← Volver</button>
+
+    <div class="login-header">
+      <h2>🔐 Admin Login</h2>
+      <p>Acceso exclusivo para administradores</p>
+    </div>
+
+    <form (ngSubmit)="login()" class="login-form">
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input
+          type="email"
+          id="email"
+          [(ngModel)]="email"
+          name="email"
+          required
+          placeholder="Ingresa tu email"
+          [disabled]="isLoading">
+      </div>
+
+      <div class="form-group">
+        <label for="password">Contraseña:</label>
+        <input
+          type="password"
+          id="password"
+          [(ngModel)]="password"
+          name="password"
+          required
+          placeholder="Ingresa tu contraseña"
+          [disabled]="isLoading">
+      </div>
+
+      <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </div>
+
+      <button
+        type="submit"
+        class="login-btn"
+        [disabled]="isLoading">
+        <span *ngIf="!isLoading">Iniciar Sesión</span>
+        <span *ngIf="isLoading">Conectando...</span>
+      </button>
+    </form>
+
+    <div class="test-credentials">
+      <h4>Credenciales de prueba:</h4>
+      <p>Email: admin&#64;granfortuna.com | Contraseña: admin123</p>
+      <button
+        type="button"
+        class="test-btn"
+        (click)="fillTestCredentials()"
+        [disabled]="isLoading">
+        Rellenar credenciales de prueba
+      </button>
+    </div>
+
+    <div *ngIf="isLoading" class="loading-overlay">
+      <div class="spinner"></div>
+      <p>Conectando con el servidor...</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,52 @@
+<!-- src/app/components/menu-list/menu-list.component.html -->
+<div class="menu-list-container">
+  <div class="header">
+    <button class="back-btn" (click)="volverAlDashboard()">← Volver</button>
+    <h1>🍽️ Gestión de Menús</h1>
+    <button class="create-btn" (click)="crearMenu()">+ Nuevo Menú</button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading">
+    <div class="spinner"></div>
+    <p>Cargando menús...</p>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="!isLoading && menus.length === 0" class="empty-state">
+    <p>No hay menús registrados</p>
+    <button class="create-btn" (click)="crearMenu()">Crear Primer Menú</button>
+  </div>
+
+  <div *ngIf="!isLoading && menus.length > 0" class="menu-grid">
+    <div *ngFor="let menu of menus" class="menu-card" [class.disabled]="!menu.disponible">
+      <div class="menu-image">
+        <img [src]="menu.imagenUrl || 'assets/default-food.jpg'" [alt]="menu.nombre" />
+        <div class="menu-status" [class.available]="menu.disponible">
+          {{ menu.disponible ? 'Disponible' : 'No Disponible' }}
+        </div>
+      </div>
+
+      <div class="menu-info">
+        <h3>{{ menu.nombre }}</h3>
+        <p class="description">{{ menu.descripcion }}</p>
+        <div class="menu-details">
+          <span class="price">${{ menu.precio }}</span>
+          <span class="category">{{ menu.categoriaNombre }}</span>
+        </div>
+        <div class="menu-actions">
+          <button class="btn-edit" (click)="editarMenu(menu.menuId)">✏️ Editar</button>
+          <button
+            class="btn-toggle"
+            [class.disabled]="!menu.disponible"
+            (click)="cambiarDisponibilidad(menu)">
+            {{ menu.disponible ? '❌ Deshabilitar' : '✅ Habilitar' }}
+          </button>
+          <button class="btn-delete" (click)="eliminarMenu(menu)">🗑️ Eliminar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

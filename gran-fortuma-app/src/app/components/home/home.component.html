@@ -1,0 +1,26 @@
+    <div class="home-container">
+      <div class="welcome-card">
+        <h2>¡Bienvenido a Gran Fortuna!</h2>
+        <p>Selecciona tu tipo de usuario:</p>
+
+        <div class="options-grid">
+          <div class="option-card admin-card" (click)="navigateToAdmin()">
+            <div class="card-icon">👨‍💼</div>
+            <h3>Administrador</h3>
+            <p>Acceso al panel de control</p>
+          </div>
+
+          <div class="option-card kids-card" (click)="navigateToKidsZone()">
+            <div class="card-icon">🎮</div>
+            <h3>Zona Infantil</h3>
+            <p>¡Diversión para los más pequeños!</p>
+          </div>
+
+          <div class="option-card client-card" (click)="navigateToNormalClient()">
+            <div class="card-icon">👨‍👩‍👧‍👦</div>
+            <h3>Cliente General</h3>
+            <p>Ver nuestro menú completo</p>
+          </div>
+        </div>
+      </div>
+    </div>

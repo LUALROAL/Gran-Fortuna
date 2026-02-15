@@ -1,0 +1,115 @@
+<!-- src/app/components/menu-form/menu-form.component.html -->
+<div class="menu-form-container">
+  <div class="form-card">
+    <button class="back-btn" (click)="cancelar()">← Volver</button>
+
+    <div class="form-header">
+      <h2>{{ isEdit ? '✏️ Editar Menú' : '🍽️ Crear Nuevo Menú' }}</h2>
+    </div>
+
+    <div *ngIf="isLoading" class="loading">
+      <div class="spinner"></div>
+      <p>Cargando menú...</p>
+    </div>
+
+    <form *ngIf="!isLoading" (ngSubmit)="onSubmit()" class="menu-form">
+      <div class="form-group">
+        <label for="nombre">Nombre del Menú *</label>
+        <input
+          type="text"
+          id="nombre"
+          [(ngModel)]="menu.nombre"
+          name="nombre"
+          required
+          placeholder="Ej: Lasaña de Carne"
+          [disabled]="isSubmitting">
+      </div>
+
+      <div class="form-group">
+        <label for="descripcion">Descripción</label>
+        <textarea
+          id="descripcion"
+          [(ngModel)]="menu.descripcion"
+          name="descripcion"
+          rows="3"
+          placeholder="Describe el plato, ingredientes, etc."
+          [disabled]="isSubmitting"></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="precio">Precio *</label>
+          <input
+            type="number"
+            id="precio"
+            [(ngModel)]="menu.precio"
+            name="precio"
+            min="0"
+            step="0.01"
+            required
+            placeholder="0.00"
+            [disabled]="isSubmitting">
+        </div>
+
+        <div class="form-group">
+          <label for="categoriaId">Categoría *</label>
+          <select
+            id="categoriaId"
+            [(ngModel)]="menu.categoriaId"
+            name="categoriaId"
+            required
+            [disabled]="isSubmitting">
+            <option value="">Selecciona una categoría</option>
+            <option *ngFor="let categoria of categorias" [value]="categoria.categoriaId">
+              {{ categoria.nombre }} ({{ categoria.tipoCliente }})
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="imagenUrl">URL de la Imagen</label>
+        <input
+          type="url"
+          id="imagenUrl"
+          [(ngModel)]="menu.imagenUrl"
+          name="imagenUrl"
+          placeholder="https://ejemplo.com/imagen.jpg"
+          [disabled]="isSubmitting">
+        <small class="help-text">Pega la URL de una imagen del plato</small>
+      </div>
+
+      <div class="form-group checkbox-group">
+        <label class="checkbox-label">
+          <input
+            type="checkbox"
+            [(ngModel)]="menu.disponible"
+            name="disponible"
+            [disabled]="isSubmitting">
+          <span class="checkmark"></span>
+          Menú disponible para venta
+        </label>
+      </div>
+
+      <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" (click)="cancelar()" [disabled]="isSubmitting">
+          Cancelar
+        </button>
+        <button type="submit" class="btn-submit" [disabled]="isSubmitting">
+          <span *ngIf="!isSubmitting">{{ isEdit ? 'Actualizar' : 'Crear' }} Menú</span>
+          <span *ngIf="isSubmitting">Guardando...</span>
+        </button>
+      </div>
+    </form>
+
+    <!-- Vista previa de la imagen -->
+    <div *ngIf="menu.imagenUrl" class="image-preview">
+      <h4>Vista previa:</h4>
+      <img [src]="menu.imagenUrl" alt="Vista previa" (error)="menu.imagenUrl = ''" />
+    </div>
+  </div>
+</div>

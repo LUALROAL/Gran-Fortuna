@@ -1,0 +1,56 @@
+<div class="normal-client-container">
+      <div class="client-header">
+        <button class="back-button" (click)="goBack()">← Volver</button>
+        <h1>🍽️ Menú Gran Fortuna</h1>
+        <p>Descubre nuestra exquisita selección culinaria</p>
+      </div>
+
+      <div class="controls-section">
+        <div class="search-bar">
+          <input
+            type="text"
+            placeholder="🔍 Buscar platos..."
+            [(ngModel)]="searchTerm"
+            class="search-input">
+        </div>
+
+        <div class="category-filters">
+          <button
+            *ngFor="let category of categories"
+            class="category-btn"
+            [class.active]="selectedCategory === category"
+            (click)="selectCategory(category)">
+            {{ category }}
+          </button>
+        </div>
+      </div>
+
+      <div class="menu-grid">
+        <div
+          *ngFor="let item of filteredItems"
+          class="menu-item-card"
+          [class.popular]="item.popular">
+
+          <div class="item-header">
+            <div class="item-image">{{ item.image }}</div>
+            <div class="item-info">
+              <h3>{{ item.name }}</h3>
+              <div class="item-category">{{ item.category }}</div>
+            </div>
+            <div class="item-price">${{ item.price }}</div>
+          </div>
+
+          <p class="item-description">{{ item.description }}</p>
+
+          <div class="item-footer">
+            <span *ngIf="item.popular" class="popular-badge">🌟 Más Pedido</span>
+            <button class="add-to-cart-btn">➕ Agregar al Pedido</button>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="filteredItems.length === 0" class="no-results">
+        <h3>😔 No se encontraron platos</h3>
+        <p>Intenta con otros términos de búsqueda o categoría</p>
+      </div>
+    </div>

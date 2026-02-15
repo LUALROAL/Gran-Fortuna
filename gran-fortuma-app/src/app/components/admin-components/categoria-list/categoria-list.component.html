@@ -1,0 +1,59 @@
+<!-- src/app/components/categoria-list/categoria-list.component.html -->
+<div class="categoria-list-container">
+  <div class="header">
+    <button class="back-btn" (click)="volverAlDashboard()">← Volver</button>
+    <h1>📁 Gestión de Categorías</h1>
+    <button class="create-btn" (click)="crearCategoria()">+ Nueva Categoría</button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading">
+    <div class="spinner"></div>
+    <p>Cargando categorías...</p>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="!isLoading && categorias.length === 0" class="empty-state">
+    <p>No hay categorías registradas</p>
+    <button class="create-btn" (click)="crearCategoria()">Crear Primera Categoría</button>
+  </div>
+
+  <div *ngIf="!isLoading && categorias.length > 0" class="categorias-grid">
+    <div *ngFor="let categoria of categorias" class="categoria-card" [class.inactive]="!categoria.activo">
+      <div class="categoria-header">
+        <h3>{{ categoria.nombre }}</h3>
+        <span
+          class="tipo-cliente"
+          [style.background]="getTipoClienteColor(categoria.tipoCliente)">
+          {{ categoria.tipoCliente }}
+        </span>
+      </div>
+
+      <div class="categoria-body">
+        <p class="description">{{ categoria.descripcion || 'Sin descripción' }}</p>
+
+        <div class="categoria-status">
+          <span
+            class="status-badge"
+            [class.active]="categoria.activo"
+            [class.inactive]="!categoria.activo">
+            {{ categoria.activo ? 'Activa' : 'Inactiva' }}
+          </span>
+        </div>
+      </div>
+
+      <div class="categoria-actions">
+        <button class="btn-edit" (click)="editarCategoria(categoria.categoriaId)">✏️ Editar</button>
+        <button
+          class="btn-toggle"
+          [class.inactive]="!categoria.activo"
+          (click)="cambiarEstado(categoria)">
+          {{ categoria.activo ? '❌ Desactivar' : '✅ Activar' }}
+        </button>
+        <button class="btn-delete" (click)="eliminarCategoria(categoria)">🗑️ Eliminar</button>
+      </div>
+    </div>
+  </div>
+</div>

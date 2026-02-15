@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GranFortuna.BLL\GranFortuna.BLL.csproj" />
+    <ProjectReference Include="..\GranFortuna.DAL\GranFortuna.DAL.csproj" />
+    <ProjectReference Include="..\GranFortuna.Utility\GranFortuna.Utility.csproj" />
+  </ItemGroup>
+
+</Project>
